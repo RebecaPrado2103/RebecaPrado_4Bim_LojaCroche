@@ -55,6 +55,15 @@ exports.entrar = async (req, res) => {
 
         const pessoa = resultado.rows[0];
 
+        // Verificar se a conta ainda não foi ativada
+        if (!pessoa.senha_pessoa) {
+            return res.status(403).json({
+                sucesso: false,
+                codigo: 'CONTA_NAO_ATIVADA',
+                mensagem: 'Sua conta ainda não foi ativada. Ative sua conta para definir uma senha.'
+            });
+        }
+
         // Verificar a senha
         const senhaCorreta = await bcrypt.compare(
             senha,
@@ -234,6 +243,183 @@ exports.verificarSessao = (req, res) => {
             ehCliente: req.session.usuario.ehCliente
         }
     });
+};
+
+ // VERIFICAR DADOS PARA ATIVAÇÃO DA CONTA
+exports.verificarContaAtivacao = async (req, res) => {
+
+    try {
+
+        const { nome, cpf, email } = req.body;
+
+        // VERIFICAR CAMPOS OBRIGATÓRIOS
+        if (!nome || !cpf || !email) {
+            return res.status(400).json({
+                sucesso: false,
+                mensagem: 'Informe seu nome, CPF e e-mail.'
+            });
+        }
+
+        // VALIDAR CPF
+        if (!/^\d{11}$/.test(cpf)) {
+            return res.status(400).json({
+                sucesso: false,
+                mensagem: 'O CPF deve conter exatamente 11 números.'
+            });
+        }
+
+        // BUSCAR A PESSOA CADASTRADA
+        const resultado = await query(
+            `SELECT cpf_pessoa, nome_pessoa, email_pessoa, senha_pessoa
+             FROM pessoa
+             WHERE cpf_pessoa = $1
+             AND LOWER(TRIM(nome_pessoa)) = LOWER(TRIM($2))
+             AND LOWER(TRIM(email_pessoa)) = LOWER(TRIM($3))`,
+            [cpf, nome, email]
+        );
+
+        // VERIFICAR SE OS DADOS CONFEREM
+        if (resultado.rows.length === 0) {
+            return res.status(404).json({
+                sucesso: false,
+                mensagem: 'Não encontramos um cadastro com esses dados.'
+            });
+        }
+
+        const pessoa = resultado.rows[0];
+
+        // VERIFICAR SE A CONTA JÁ FOI ATIVADA
+        if (pessoa.senha_pessoa !== null) {
+            return res.status(409).json({
+                sucesso: false,
+                mensagem: 'Esta conta já foi ativada.'
+            });
+        }
+
+        // REGISTRAR ATIVAÇÃO PENDENTE NA SESSÃO
+        req.session.ativacaoPendente = {
+            cpf: pessoa.cpf_pessoa
+        };
+
+        req.session.save((erro) => {
+
+            if (erro) {
+                console.error('Erro ao salvar ativação pendente:', erro);
+
+                return res.status(500).json({
+                    sucesso: false,
+                    mensagem: 'Não foi possível continuar a ativação.'
+                });
+            }
+
+            return res.status(200).json({
+                sucesso: true,
+                mensagem: 'Dados verificados! Agora você pode definir sua senha.'
+            });
+        });
+
+    } catch (erro) {
+
+        console.error('Erro ao verificar conta para ativação:', erro);
+
+        return res.status(500).json({
+            sucesso: false,
+            mensagem: 'Não foi possível verificar os dados.'
+        });
+    }
+};
+
+ // DEFINIR SENHA NA ATIVAÇÃO DA CONTA
+exports.definirSenhaAtivacao = async (req, res) => {
+
+    try {
+
+        const { senha, confirmarSenha } = req.body;
+
+        // VERIFICAR SE OS DADOS FORAM PREENCHIDOS
+        if (!senha || !confirmarSenha) {
+            return res.status(400).json({
+                sucesso: false,
+                mensagem: 'Preencha os dois campos de senha.'
+            });
+        }
+
+        // VALIDAR TAMANHO DA SENHA
+        if (senha.length < 8) {
+            return res.status(400).json({
+                sucesso: false,
+                mensagem: 'A senha deve ter pelo menos 8 caracteres.'
+            });
+        }
+
+        // VERIFICAR SE AS SENHAS SÃO IGUAIS
+        if (senha !== confirmarSenha) {
+            return res.status(400).json({
+                sucesso: false,
+                mensagem: 'As senhas não coincidem.'
+            });
+        }
+
+        // VERIFICAR SE A PESSOA PASSOU PELA ETAPA ANTERIOR
+        const ativacaoPendente = req.session.ativacaoPendente;
+
+        if (!ativacaoPendente) {
+            return res.status(401).json({
+                sucesso: false,
+                mensagem: 'Verifique seus dados antes de definir a senha.'
+            });
+        }
+
+        // PROTEGER A SENHA
+        const senhaHash = await bcrypt.hash(senha, 10);
+
+        // SALVAR A SENHA SOMENTE SE A CONTA AINDA NÃO FOI ATIVADA
+        const resultado = await query(
+            `UPDATE pessoa
+             SET senha_pessoa = $1
+             WHERE cpf_pessoa = $2
+             AND senha_pessoa IS NULL
+             RETURNING cpf_pessoa`,
+            [senhaHash, ativacaoPendente.cpf]
+        );
+
+        // VERIFICAR SE A CONTA FOI ATUALIZADA
+        if (resultado.rows.length === 0) {
+            return res.status(409).json({
+                sucesso: false,
+                mensagem: 'Esta conta já foi ativada ou não está disponível.'
+            });
+        }
+
+        // LIMPAR A ATIVAÇÃO PENDENTE
+        req.session.ativacaoPendente = null;
+
+        req.session.save((erro) => {
+
+            if (erro) {
+                console.error('Erro ao salvar sessão:', erro);
+
+                return res.status(500).json({
+                    sucesso: false,
+                    mensagem: 'A senha foi definida, mas não foi possível finalizar a ativação.'
+                });
+            }
+
+            return res.status(200).json({
+                sucesso: true,
+                mensagem: 'Conta ativada com sucesso! Você já pode entrar com seu CPF e senha.'
+            });
+        });
+
+    } catch (erro) {
+
+        console.error('Erro ao definir senha na ativação:', erro);
+
+        return res.status(500).json({
+            sucesso: false,
+            mensagem: 'Não foi possível definir a senha.'
+        });
+    }
 };
 
 // ENCERRAR A SESSÃO

@@ -12,7 +12,7 @@ router.post(
     '/gerenciar/cadastrar',
     verificarFuncionario,
     verificarPermissao('clientes_visualizar'),
-    cadastroController.cadastrarCliente
+    cadastroController.cadastrarClienteGerente
 );
 
 // LISTAR TODOS OS CLIENTES

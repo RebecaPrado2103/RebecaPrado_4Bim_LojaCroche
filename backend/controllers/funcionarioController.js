@@ -121,7 +121,6 @@ exports.cadastrarFuncionario = async (req, res) => {
             dataNascimento,
             email,
             endereco,
-            senha,
             cargoId,
             salario,
             comissao
@@ -129,7 +128,7 @@ exports.cadastrarFuncionario = async (req, res) => {
 
         // VERIFICAR CAMPOS OBRIGATÓRIOS
         if (
-            !nome || !cpf || !email || !senha ||
+            !nome || !cpf || !email ||
             !cargoId || salario === undefined || comissao === undefined
         ) {
             return res.status(400).json({
@@ -213,9 +212,6 @@ exports.cadastrarFuncionario = async (req, res) => {
             });
         }
 
-        // PROTEGER A SENHA
-        const senhaHash = await bcrypt.hash(senha, 10);
-
         // INICIAR TRANSAÇÃO
         const client = await require('../database').pool.connect();
 
@@ -227,14 +223,13 @@ exports.cadastrarFuncionario = async (req, res) => {
             await client.query(
                 `INSERT INTO pessoa
                 (cpf_pessoa, nome_pessoa, data_nascimento_pessoa,
-                 endereco_pessoa, senha_pessoa, email_pessoa)
-                 VALUES ($1, $2, $3, $4, $5, $6)`,
+                endereco_pessoa, senha_pessoa, email_pessoa)
+                VALUES ($1, $2, $3, $4, NULL, $5)`,
                 [
                     cpf,
                     nome,
                     dataNascimento || null,
                     endereco || null,
-                    senhaHash,
                     email
                 ]
             );

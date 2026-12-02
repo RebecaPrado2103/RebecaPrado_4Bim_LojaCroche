@@ -513,7 +513,6 @@ formularioCadastro.addEventListener('submit', async (evento) => {
         dataNascimento: document.getElementById('nascimento-funcionario').value,
         email: document.getElementById('email-funcionario').value.trim(),
         endereco: document.getElementById('endereco-funcionario').value.trim(),
-        senha: document.getElementById('senha-funcionario').value,
         cargoId: campoCargo.value,
         salario: document.getElementById('salario-funcionario').value,
         comissao: document.getElementById('comissao-funcionario').value
