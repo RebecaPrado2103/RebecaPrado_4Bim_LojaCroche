@@ -42,6 +42,8 @@ async function carregarPedidos() {
 
             cartao.classList.add('cartao-pedido');
 
+            cartao.dataset.pedidoId = pedido.id_pedido;
+
             cartao.innerHTML = `
                 <h4>Pedido #${pedido.id_pedido}</h4>
 
@@ -319,3 +321,63 @@ if (botaoFecharDevolucao) {
 
 // CARREGAR OS PEDIDOS AO ABRIR A PÁGINA
 carregarPedidos();
+
+ // PESQUISAR PEDIDOS PELO ID
+const campoPesquisa = document.getElementById('pesquisar-pedido');
+
+campoPesquisa.addEventListener('input', function () {
+
+    const idPesquisa = campoPesquisa.value.trim();
+
+    const cartoes = listaPedidos.querySelectorAll('.cartao-pedido');
+
+    let pedidosEncontrados = 0;
+
+    cartoes.forEach(cartao => {
+
+        const idPedido = cartao.dataset.pedidoId;
+
+        // MOSTRAR OU ESCONDER O CARTÃO
+        if (idPedido.includes(idPesquisa)) {
+
+            cartao.style.display = '';
+            pedidosEncontrados++;
+
+        } else {
+
+            cartao.style.display = 'none';
+
+        }
+
+    });
+
+    // MENSAGEM QUANDO NÃO HOUVER RESULTADOS
+    let mensagemPesquisa = document.getElementById(
+        'mensagem-pesquisa-pedido'
+    );
+
+    if (!mensagemPesquisa) {
+
+        mensagemPesquisa = document.createElement('p');
+
+        mensagemPesquisa.id = 'mensagem-pesquisa-pedido';
+        mensagemPesquisa.classList.add('mensagem-vazia');
+
+        listaPedidos.appendChild(mensagemPesquisa);
+
+    }
+
+    if (pedidosEncontrados === 0) {
+
+        mensagemPesquisa.textContent =
+            'Nenhum pedido encontrado com esse ID.';
+
+        mensagemPesquisa.style.display = '';
+
+    } else {
+
+        mensagemPesquisa.style.display = 'none';
+
+    }
+
+});

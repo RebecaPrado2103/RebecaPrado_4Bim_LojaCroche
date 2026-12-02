@@ -228,6 +228,45 @@ body {
 }
 
 /* =========================================================
+   PESQUISA DE PEDIDOS
+   ========================================================= */
+.pesquisa-pedidos {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 24px;
+}
+
+.pesquisa-pedidos label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--verde-escuro);
+}
+
+.pesquisa-pedidos input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    background-color: var(--cor-fundo);
+    font-family: var(--fonte-corpo);
+    font-size: 14px;
+    color: var(--verde-escuro);
+    outline: none;
+    transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pesquisa-pedidos input::placeholder {
+    color: var(--cor-texto-suave);
+}
+
+.pesquisa-pedidos input:focus {
+    background-color: var(--cor-branco);
+    border-color: var(--verde-salvia);
+    box-shadow: 0 0 0 3px rgba(163, 177, 152, 0.2);
+}
+
+/* =========================================================
    LISTA DE PEDIDOS DISPONÍVEIS
    ========================================================= */
 #lista-pedidos {

@@ -80,7 +80,8 @@ async function listarMovimentacoes() {
             throw new Error(dados.mensagem || 'Não foi possível carregar o histórico.');
         }
 
-        exibirMovimentacoes(dados.movimentacoes);
+        const ultimasMovimentacoes = dados.movimentacoes.slice(0, 10);
+        exibirMovimentacoes(ultimasMovimentacoes);
 
     } catch (erro) {
         console.error('Erro ao carregar movimentações:', erro);

@@ -10,7 +10,9 @@
     <!-- Fontes da identidade visual Entre Laços -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="devolucoes.css">
 </head>
@@ -54,6 +56,15 @@
                 </a>
             </div>
 
+            <div class="pesquisa-pedidos">
+                <label for="pesquisar-pedido">
+                    Pesquisar pedido pelo ID
+                </label>
+
+                <input type="search" id="pesquisar-pedido" placeholder="Digite o número do pedido..."
+                    autocomplete="off">
+            </div>
+
             <div id="lista-pedidos">
                 <p>Carregando pedidos...</p>
             </div>
@@ -84,11 +95,8 @@
                     Motivo da devolução
                 </label>
 
-                <textarea
-                    id="motivo-devolucao"
-                    placeholder="Descreva o motivo da devolução..."
-                    maxlength="200"
-                ></textarea>
+                <textarea id="motivo-devolucao" placeholder="Descreva o motivo da devolução..."
+                    maxlength="200"></textarea>
             </div>
 
             <div class="acoes-registro">
@@ -112,4 +120,5 @@
     <script src="devolucoes.js"></script>
 
 </body>
+
 </html>

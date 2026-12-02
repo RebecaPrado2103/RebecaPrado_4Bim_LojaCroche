@@ -1,0 +1,338 @@
+/* =========================================================
+   VARIÁVEIS DA IDENTIDADE VISUAL - ENTRE LAÇOS
+   ========================================================= */
+:root {
+    --cor-fundo: #FDFBF9;
+    --cor-superficie: #F7F4F0;
+    --cor-branco: #FFFFFF;
+    --cor-borda: #E6E0D8;
+
+    --verde-escuro: #384930;
+    --verde-profundo: #495E3E;
+    --verde-natural: #778D68;
+    --verde-salvia: #A3B198;
+
+    --rosa-principal: #E6A8B0;
+    --rosa-claro: #F5D5D9;
+    --cor-fundo-rosa: #F9EBEB;
+
+    --cor-texto: #4E584A;
+    --cor-texto-suave: #889283;
+
+    --fonte-titulo: 'Cormorant Garamond', Georgia, serif;
+    --fonte-corpo: 'DM Sans', sans-serif;
+}
+
+/* CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fonte-corpo);
+    background-color: var(--cor-fundo);
+    color: var(--verde-escuro);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================================
+   CABEÇALHO ADMINISTRATIVO
+   ========================================================= */
+.cabecalho {
+    background-color: var(--cor-branco);
+    padding: 20px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.logo {
+    text-decoration: none;
+    display: block;
+}
+
+.logo h1 {
+    font-family: var(--fonte-titulo);
+    color: var(--verde-escuro);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.logo p {
+    color: var(--verde-natural);
+    font-size: 12.5px;
+    margin-top: 3px;
+}
+
+.voltar-estoque {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 20px;
+    background-color: var(--cor-fundo-rosa);
+    color: var(--verde-escuro);
+    border: 1px solid var(--rosa-claro);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.voltar-estoque:hover {
+    background-color: var(--rosa-claro);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(56, 73, 48, 0.08);
+}
+
+/* =========================================================
+   FAIXA SUPERIOR
+   ========================================================= */
+.faixa-topo {
+    background-color: var(--cor-fundo-rosa);
+    border-bottom: 1px solid var(--rosa-claro);
+    text-align: center;
+    padding: 42px 6% 38px;
+}
+
+.faixa-topo span {
+    display: inline-block;
+    color: var(--verde-natural);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.faixa-topo h2 {
+    font-family: var(--fonte-titulo);
+    color: var(--verde-escuro);
+    font-size: 42px;
+    font-weight: 600;
+    margin: 8px 0;
+    line-height: 1.1;
+}
+
+.faixa-topo p {
+    color: var(--cor-texto);
+    font-size: 15px;
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+/* =========================================================
+   CONTEÚDO PRINCIPAL
+   ========================================================= */
+.container-principal {
+    flex: 1;
+    width: 88%;
+    max-width: 1180px;
+    margin: 44px auto 64px;
+}
+
+.secao-movimentacoes {
+    background-color: var(--cor-branco);
+    border: 1px solid var(--cor-borda);
+    border-radius: 22px;
+    padding: 32px 34px;
+    box-shadow: 0 10px 30px rgba(56, 73, 48, 0.04);
+}
+
+.secao-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.secao-cabecalho h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--verde-escuro);
+    margin-bottom: 4px;
+}
+
+.secao-cabecalho p {
+    font-size: 13.5px;
+    color: var(--cor-texto-suave);
+}
+
+.badge-total {
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    color: var(--verde-profundo);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   FILTROS E PESQUISA
+   ========================================================= */
+.filtros {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.filtros input,
+.filtros select {
+    padding: 12px 16px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    background-color: var(--cor-fundo);
+    color: var(--verde-escuro);
+    font-family: var(--fonte-corpo);
+    font-size: 14px;
+    transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.filtros input {
+    flex: 1;
+}
+
+.filtros select {
+    min-width: 210px;
+    cursor: pointer;
+}
+
+.filtros input:focus,
+.filtros select:focus {
+    outline: none;
+    background-color: var(--cor-branco);
+    border-color: var(--verde-salvia);
+    box-shadow: 0 0 0 3px rgba(163, 177, 152, 0.2);
+}
+
+/* =========================================================
+   TABELA DO HISTÓRICO COMPLETO
+   ========================================================= */
+.tabela-historico {
+    border: 1px solid var(--cor-borda);
+    border-radius: 16px;
+    overflow-x: auto;
+}
+
+.tabela-historico table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.tabela-historico th {
+    background-color: var(--cor-superficie);
+    color: var(--verde-escuro);
+    padding: 15px 18px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabela-historico td {
+    padding: 15px 18px;
+    color: var(--cor-texto);
+    font-size: 14px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabela-historico tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabela-historico tbody tr:hover {
+    background-color: var(--cor-fundo);
+}
+
+.tabela-historico td:first-child {
+    color: var(--verde-escuro);
+    font-weight: 600;
+}
+
+.tabela-historico td:nth-child(2) {
+    font-weight: 600;
+    color: var(--verde-profundo);
+    text-transform: capitalize;
+}
+
+.mensagem-tabela {
+    text-align: center;
+    color: var(--cor-texto-suave) !important;
+    font-weight: 400 !important;
+    padding: 26px 18px !important;
+}
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+.rodape {
+    background-color: var(--verde-escuro);
+    color: rgba(253, 251, 249, 0.85);
+    padding: 22px 7%;
+}
+
+.rodape-final {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+@media (max-width: 750px) {
+    .container-principal {
+        width: 92%;
+    }
+
+    .secao-cabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .filtros {
+        flex-direction: column;
+    }
+
+    .filtros select {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .cabecalho {
+        padding: 18px 6%;
+    }
+
+    .faixa-topo h2 {
+        font-size: 34px;
+    }
+
+    .secao-movimentacoes {
+        padding: 24px 20px;
+    }
+
+    .rodape-final {
+        flex-direction: column;
+        text-align: center;
+    }
+}

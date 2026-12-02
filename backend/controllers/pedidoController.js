@@ -1,5 +1,109 @@
 const { pool } = require('../database');
 
+// CANCELAR AUTOMATICAMENTE PEDIDOS VENCIDOS
+async function cancelarPedidosVencidos() {
+
+    const conexao = await pool.connect();
+
+    try {
+
+        await conexao.query('BEGIN');
+
+        // BUSCAR PEDIDOS QUE VENCERAM
+        const resultadoPedidos = await conexao.query(
+            `SELECT
+                id_pedido
+             FROM pedido
+             WHERE status_pedido = 'Aguardando pagamento'
+               AND data_limite_pagamento <= CURRENT_TIMESTAMP
+             FOR UPDATE SKIP LOCKED`
+        );
+
+        // PROCESSAR CADA PEDIDO VENCIDO
+        for (const pedido of resultadoPedidos.rows) {
+
+            const idPedido = pedido.id_pedido;
+
+            // BUSCAR OS PRODUTOS DO PEDIDO
+            const resultadoItens = await conexao.query(
+                `SELECT
+                    produto_id,
+                    quantidade_item_pedido
+                 FROM item_pedido
+                 WHERE pedido_id = $1
+                 FOR UPDATE`,
+                [idPedido]
+            );
+
+            // DEVOLVER OS PRODUTOS AO ESTOQUE
+            for (const item of resultadoItens.rows) {
+
+                await conexao.query(
+                    `UPDATE produto
+                     SET quantidade_estoque_produto =
+                         quantidade_estoque_produto + $1
+                     WHERE id_produto = $2`,
+                    [
+                        item.quantidade_item_pedido,
+                        item.produto_id
+                    ]
+                );
+
+                // REGISTRAR A DEVOLUÇÃO NO HISTÓRICO
+                await conexao.query(
+                    `INSERT INTO movimentacao_estoque (
+                        produto_id,
+                        funcionario_cpf,
+                        pedido_id,
+                        tipo_movimentacao,
+                        quantidade_movimentacao,
+                        observacao_movimentacao
+                    )
+                    VALUES ($1, NULL, $2, 'Cancelamento', $3, $4)`,
+                    [
+                        item.produto_id,
+                        idPedido,
+                        item.quantidade_item_pedido,
+                        'Devolução automática de estoque por vencimento do prazo de pagamento'
+                    ]
+                );
+
+            }
+
+            // CANCELAR OS PAGAMENTOS SIMULADOS
+            await conexao.query(
+                `UPDATE pagamento
+                 SET status_pagamento = 'Cancelado'
+                 WHERE pedido_id = $1`,
+                [idPedido]
+            );
+
+            // ATUALIZAR O STATUS DO PEDIDO
+            await conexao.query(
+                `UPDATE pedido
+                 SET status_pedido = 'Cancelado'
+                 WHERE id_pedido = $1`,
+                [idPedido]
+            );
+
+        }
+
+        await conexao.query('COMMIT');
+
+    } catch (erro) {
+
+        await conexao.query('ROLLBACK');
+
+        throw erro;
+
+    } finally {
+
+        conexao.release();
+
+    }
+
+}
+
 // CONFIRMAR PEDIDO
 exports.confirmarPedido = async (req, res) => {
 
@@ -385,6 +489,9 @@ exports.listarPedidos = async (req, res) => {
 exports.listarPedidosCliente = async (req, res) => {
 
     try {
+
+        // CANCELAR PEDIDOS QUE JÁ VENCERAM
+        await cancelarPedidosVencidos();
 
         // CPF do cliente que está conectado
         const cpfCliente = req.session.usuario.cpf;
@@ -1069,7 +1176,7 @@ exports.cancelarPedidoCliente = async (req, res) => {
 
 };
 
- // CONFIRMAR PAGAMENTO
+// CONFIRMAR PAGAMENTO
 exports.confirmarPagamento = async (req, res) => {
 
     const cpfCliente = req.session.usuario.cpf;
@@ -1179,11 +1286,15 @@ exports.confirmarPagamento = async (req, res) => {
             new Date(pedido.data_limite_pagamento) <= new Date()
         ) {
 
+            // ENCERRAR A TRANSAÇÃO ATUAL
             await client.query('ROLLBACK');
+
+            // CANCELAR O PEDIDO VENCIDO E DEVOLVER O ESTOQUE
+            await cancelarPedidosVencidos();
 
             return res.status(400).json({
                 sucesso: false,
-                mensagem: 'O prazo para pagamento deste pedido venceu.'
+                mensagem: 'O prazo para pagamento deste pedido venceu. O pedido foi cancelado.'
             });
 
         }

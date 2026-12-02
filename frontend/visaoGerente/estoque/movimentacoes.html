@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todas as Movimentações | Entre Laços</title>
+
+    <!-- Fontes da identidade visual Entre Laços -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="movimentacoes.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+
+        <a href="../menu/index.html" class="logo">
+            <h1>Entre Laços</h1>
+            <p>Feito à mão, com carinho.</p>
+        </a>
+
+        <a href="index.html" class="voltar-estoque">
+            ← Voltar ao estoque
+        </a>
+
+    </header>
+
+    <!-- FAIXA SUPERIOR -->
+    <section class="faixa-topo">
+        <span>AUDITORIA DE INVENTÁRIO</span>
+        <h2>Histórico Completo de Movimentações</h2>
+        <p>Consulte todas as entradas, saídas, vendas, reservas, devoluções e cancelamentos registrados no estoque.</p>
+    </section>
+
+    <main class="container-principal">
+
+        <section class="secao-movimentacoes">
+
+            <div class="secao-cabecalho">
+                <div>
+                    <h3>Registros do estoque</h3>
+                    <p>Filtre por tipo de operação ou pesquise pelo nome do produto, responsável ou observação.</p>
+                </div>
+
+                <span id="total-movimentacoes" class="badge-total">
+                    Total: 0
+                </span>
+            </div>
+
+            <!-- FILTROS E PESQUISA -->
+            <div class="filtros">
+                <input
+                    type="search"
+                    id="pesquisa-movimentacao"
+                    placeholder="Pesquisar por produto, responsável ou observação..."
+                >
+
+                <select id="filtro-tipo">
+                    <option value="todos">Todos os tipos</option>
+                    <option value="Entrada">Entrada</option>
+                    <option value="Saída">Saída</option>
+                    <option value="Venda">Venda</option>
+                    <option value="Reserva">Reserva</option>
+                    <option value="Devolução">Devolução</option>
+                    <option value="Cancelamento">Cancelamento</option>
+                </select>
+            </div>
+
+            <!-- TABELA COMPLETA -->
+            <div class="tabela-historico">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Tipo</th>
+                            <th>Quantidade</th>
+                            <th>Data</th>
+                            <th>Responsável</th>
+                            <th>Observação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lista-todas-movimentacoes">
+                        <tr>
+                            <td colspan="6" class="mensagem-tabela">
+                                Carregando movimentações...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="rodape-final">
+            <p>© 2026 Entre Laços — Painel Administrativo.</p>
+            <p>Feito à mão, com carinho. ♡</p>
+        </div>
+    </footer>
+
+    <script src="movimentacoes.js"></script>
+
+</body>
+
+</html>

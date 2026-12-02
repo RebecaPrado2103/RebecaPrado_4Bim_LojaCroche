@@ -462,6 +462,40 @@ body {
 /* =========================================================
    ÁREA DO HISTÓRICO DE MOVIMENTAÇÕES
    ========================================================= */
+.cabecalho-historico {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.cabecalho-historico .titulo-secao {
+    margin-bottom: 0;
+}
+
+.botao-ver-todas {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background-color: var(--cor-superficie);
+    color: var(--verde-escuro);
+    border: 1px solid var(--cor-borda);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+}
+
+.botao-ver-todas:hover {
+    background-color: var(--cor-fundo-rosa);
+    border-color: var(--rosa-claro);
+    transform: translateY(-1px);
+}
+
 .area-historico {
     margin-top: 44px;
 }

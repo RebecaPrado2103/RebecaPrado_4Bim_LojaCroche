@@ -363,12 +363,29 @@ function iniciarContadores() {
 
         const dataLimite = contador.dataset.prazo;
 
+
         function atualizarContador() {
+
+            const diferenca = new Date(dataLimite) - new Date();
+
+            if (diferenca <= 0) {
+
+                contador.textContent = 'Prazo de pagamento encerrado';
+
+                // PARAR ESTE CONTADOR
+                clearInterval(temporizador);
+
+                // ATUALIZAR O PEDIDO NO SERVIDOR
+                carregarMeusPedidos();
+
+                return;
+            }
 
             contador.textContent =
                 calcularTempoRestante(dataLimite);
 
         }
+
 
         atualizarContador();
 
@@ -384,7 +401,7 @@ function iniciarContadores() {
 }
 
 
- // BOTÃO VOLTAR
+// BOTÃO VOLTAR
 const botaoVoltar = document.getElementById('botao-voltar');
 
 if (botaoVoltar) {
