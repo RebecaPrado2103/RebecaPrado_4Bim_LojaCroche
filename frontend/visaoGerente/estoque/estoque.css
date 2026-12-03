@@ -317,6 +317,79 @@ body {
     box-shadow: 0 0 0 3px rgba(163, 177, 152, 0.2);
 }
 
+/* =========================================================
+   CAMPO DE BUSCA COM LISTA SUSPENSA DE PRODUTOS
+   ========================================================= */
+[hidden] {
+    display: none !important;
+}
+
+.seletor-produto {
+    position: relative;
+    width: 100%;
+}
+
+.lista-opcoes-produto {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    max-height: 235px;
+    overflow-y: auto;
+    background-color: var(--cor-branco);
+    border: 1px solid var(--verde-salvia);
+    border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(56, 73, 48, 0.14);
+    list-style: none;
+    z-index: 30;
+    padding: 6px;
+}
+
+.opcao-produto-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.opcao-produto-item:hover {
+    background-color: var(--cor-superficie);
+}
+
+.opcao-produto-nome {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--verde-escuro);
+}
+
+.opcao-produto-codigo {
+    font-size: 12px;
+    color: var(--cor-texto-suave);
+    margin-left: 6px;
+}
+
+.opcao-produto-estoque {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--verde-profundo);
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.opcao-produto-vazia {
+    padding: 14px 12px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--cor-texto-suave);
+}
+
 .formulario-movimentacao button {
     margin-top: 12px;
     padding: 14px 20px;

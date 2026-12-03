@@ -9,7 +9,9 @@
     <!-- Fontes da identidade visual Entre Laços -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="estoque.css">
 </head>
@@ -83,10 +85,13 @@
                         <p>Adicione unidades ao estoque da loja.</p>
                     </div>
 
-                    <label for="produto-entrada">Produto</label>
-                    <select id="produto-entrada" required>
-                        <option value="">Selecione um produto</option>
-                    </select>
+                    <label for="busca-produto-entrada">Produto</label>
+                    <div class="seletor-produto">
+                        <input type="text" id="busca-produto-entrada"
+                            placeholder="Digite o nome ou código do produto..." autocomplete="off" required>
+                        <input type="hidden" id="produto-entrada">
+                        <ul id="opcoes-produto-entrada" class="lista-opcoes-produto" hidden></ul>
+                    </div>
 
                     <label for="quantidade-entrada">Quantidade</label>
                     <input type="number" id="quantidade-entrada" min="1" step="1" placeholder="Ex.: 5" required>
@@ -103,15 +108,18 @@
                 <form id="form-saida" class="formulario-movimentacao form-tipo-saida">
 
                     <div class="form-topo">
-                        <span class="badge-movimento badge-saida">− Saída</span>
+                        <span class="badge-movimento badge-saida">- Saída</span>
                         <h3>Registrar saída</h3>
                         <p>Retire unidades do estoque da loja.</p>
                     </div>
 
-                    <label for="produto-saida">Produto</label>
-                    <select id="produto-saida" required>
-                        <option value="">Selecione um produto</option>
-                    </select>
+                    <label for="busca-produto-saida">Produto</label>
+                    <div class="seletor-produto">
+                        <input type="text" id="busca-produto-saida" placeholder="Digite o nome ou código do produto..."
+                            autocomplete="off" required>
+                        <input type="hidden" id="produto-saida">
+                        <ul id="opcoes-produto-saida" class="lista-opcoes-produto" hidden></ul>
+                    </div>
 
                     <label for="quantidade-saida">Quantidade</label>
                     <input type="number" id="quantidade-saida" min="1" step="1" placeholder="Ex.: 1" required>

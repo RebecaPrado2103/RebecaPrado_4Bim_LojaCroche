@@ -1,4 +1,3 @@
-
 const URL_API = 'http://127.0.0.1:3001';
 
 // Elementos da página
@@ -11,18 +10,111 @@ const pesquisaProduto = document.getElementById('pesquisa-produto');
 const filtroEstoque = document.getElementById('filtro-estoque');
 const listaMovimentacoes = document.getElementById('lista-movimentacoes');
 
-// Formulários de movimentação
-const produtoEntrada = document.getElementById('produto-entrada');
-const produtoSaida = document.getElementById('produto-saida');
+// Campos de busca e seleção de produtos nos formulários
+const seletoresMovimentacao = {
+    entrada: {
+        campoBusca: document.getElementById('busca-produto-entrada'),
+        campoId: document.getElementById('produto-entrada'),
+        listaOpcoes: document.getElementById('opcoes-produto-entrada')
+    },
+    saida: {
+        campoBusca: document.getElementById('busca-produto-saida'),
+        campoId: document.getElementById('produto-saida'),
+        listaOpcoes: document.getElementById('opcoes-produto-saida')
+    }
+};
 
 // Produtos recebidos do servidor
 let produtos = [];
 
 // Inicialização
 document.addEventListener('DOMContentLoaded', () => {
+    configurarSeletorProduto('entrada');
+    configurarSeletorProduto('saida');
     listarProdutos();
     listarMovimentacoes();
 });
+
+// Configurar comportamento do campo de busca de produto
+function configurarSeletorProduto(tipo) {
+    const { campoBusca, campoId, listaOpcoes } = seletoresMovimentacao[tipo];
+
+    // Abrir e filtrar ao focar ou digitar
+    campoBusca.addEventListener('focus', () => {
+        renderizarOpcoesProduto(tipo, campoBusca.value);
+    });
+
+    campoBusca.addEventListener('input', () => {
+        // Se o usuário editar o texto manualmente, limpa o ID selecionado até escolher na lista
+        campoId.value = '';
+        renderizarOpcoesProduto(tipo, campoBusca.value);
+    });
+
+    // Fechar ao clicar fora do seletor
+    document.addEventListener('click', (event) => {
+        if (!campoBusca.parentElement.contains(event.target)) {
+            listaOpcoes.hidden = true;
+        }
+    });
+}
+
+// Renderizar a lista filtrada de produtos
+function renderizarOpcoesProduto(tipo, termoBusca = '') {
+    const { campoBusca, campoId, listaOpcoes } = seletoresMovimentacao[tipo];
+    const termo = termoBusca.toLowerCase().trim();
+
+    const filtrados = produtos.filter(produto => {
+        const nome = produto.nome_produto.toLowerCase();
+        const codigo = String(produto.id_produto);
+        return nome.includes(termo) || codigo.includes(termo);
+    });
+
+    listaOpcoes.innerHTML = '';
+
+    if (filtrados.length === 0) {
+        const itemVazio = document.createElement('li');
+        itemVazio.className = 'opcao-produto-vazia';
+        itemVazio.textContent = 'Nenhum produto encontrado.';
+        listaOpcoes.appendChild(itemVazio);
+        listaOpcoes.hidden = false;
+        return;
+    }
+
+    filtrados.forEach(produto => {
+        const item = document.createElement('li');
+        item.className = 'opcao-produto-item';
+
+        const infoEsquerda = document.createElement('div');
+
+        const spanNome = document.createElement('span');
+        spanNome.className = 'opcao-produto-nome';
+        spanNome.textContent = produto.nome_produto;
+
+        const spanCodigo = document.createElement('span');
+        spanCodigo.className = 'opcao-produto-codigo';
+        spanCodigo.textContent = `#${produto.id_produto}`;
+
+        infoEsquerda.append(spanNome, spanCodigo);
+
+        const spanEstoque = document.createElement('span');
+        spanEstoque.className = 'opcao-produto-estoque';
+        spanEstoque.textContent = `Estoque: ${produto.quantidade_estoque_produto}`;
+
+        item.append(infoEsquerda, spanEstoque);
+
+        // mousedown evita conflito com perda de foco antes do clique
+        item.addEventListener('mousedown', (event) => {
+            event.preventDefault();
+            campoId.value = produto.id_produto;
+            campoBusca.value = `${produto.nome_produto} (#${produto.id_produto})`;
+            listaOpcoes.hidden = true;
+        });
+
+        listaOpcoes.appendChild(item);
+    });
+
+    listaOpcoes.hidden = false;
+}
 
 // Buscar produtos no servidor
 async function listarProdutos() {
@@ -41,30 +133,11 @@ async function listarProdutos() {
 
         atualizarResumo();
         exibirProdutos(produtos);
-        preencherProdutosMovimentacao();
 
     } catch (erro) {
         console.error('Erro ao carregar estoque:', erro);
         listaProdutos.textContent = 'Não foi possível carregar os produtos.';
     }
-}
-
-// Preencher os campos de seleção dos formulários
-function preencherProdutosMovimentacao() {
-    const campos = [produtoEntrada, produtoSaida];
-
-    campos.forEach(campo => {
-        campo.innerHTML = '<option value="">Selecione um produto</option>';
-
-        produtos.forEach(produto => {
-            const opcao = document.createElement('option');
-
-            opcao.value = produto.id_produto;
-            opcao.textContent = `${produto.nome_produto} (Estoque: ${produto.quantidade_estoque_produto})`;
-
-            campo.appendChild(opcao);
-        });
-    });
 }
 
 // Buscar histórico de movimentações no servidor
@@ -117,10 +190,7 @@ function exibirMovimentacoes(movimentacoes) {
 
     movimentacoes.forEach(movimentacao => {
         const linha = document.createElement('tr');
-
-        const data = new Date(movimentacao.data_movimentacao);
-
-        const dataFormatada = data.toLocaleString('pt-BR');
+        const dataFormatada = new Date(movimentacao.data_movimentacao).toLocaleString('pt-BR');
 
         const informacoes = [
             movimentacao.nome_produto,
@@ -184,7 +254,6 @@ function exibirProdutos(lista) {
     });
 }
 
-
 // Aplicar pesquisa e filtros
 function filtrarProdutos() {
     const pesquisa = pesquisaProduto.value.toLowerCase().trim();
@@ -219,14 +288,13 @@ function filtrarProdutos() {
 pesquisaProduto.addEventListener('input', filtrarProdutos);
 filtroEstoque.addEventListener('change', filtrarProdutos);
 
-
 // Registrar entrada ou saída de produtos
 async function registrarMovimentacao(event, tipo) {
     event.preventDefault();
 
     const ehEntrada = tipo === 'entrada';
+    const seletor = seletoresMovimentacao[tipo];
 
-    const campoProduto = ehEntrada ? produtoEntrada : produtoSaida;
     const campoQuantidade = document.getElementById(
         ehEntrada ? 'quantidade-entrada' : 'quantidade-saida'
     );
@@ -235,13 +303,19 @@ async function registrarMovimentacao(event, tipo) {
     );
 
     const dados = {
-        produto_id: Number(campoProduto.value),
+        produto_id: Number(seletor.campoId.value),
         quantidade: Number(campoQuantidade.value),
         observacao: campoObservacao.value.trim()
     };
 
-    if (!dados.produto_id || !Number.isInteger(dados.quantidade) || dados.quantidade <= 0) {
-        alert('Selecione um produto e informe uma quantidade válida.');
+    if (!dados.produto_id) {
+        alert('Selecione um produto válido da lista.');
+        seletor.campoBusca.focus();
+        return;
+    }
+
+    if (!Number.isInteger(dados.quantidade) || dados.quantidade <= 0) {
+        alert('Informe uma quantidade válida.');
         return;
     }
 
@@ -263,8 +337,10 @@ async function registrarMovimentacao(event, tipo) {
 
         alert(resultado.mensagem);
 
-        // Limpar o formulário
+        // Limpar o formulário e o ID oculto
         event.target.reset();
+        seletor.campoId.value = '';
+        seletor.listaOpcoes.hidden = true;
 
         // Atualizar produtos e quantidades na página
         await listarProdutos();
@@ -284,4 +360,3 @@ document.getElementById('form-entrada').addEventListener('submit', (event) => {
 document.getElementById('form-saida').addEventListener('submit', (event) => {
     registrarMovimentacao(event, 'saida');
 });
-
