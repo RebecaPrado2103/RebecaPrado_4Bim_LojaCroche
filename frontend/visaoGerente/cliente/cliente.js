@@ -275,8 +275,7 @@ formularioCadastro.addEventListener('submit', async (evento) => {
         cpf: document.getElementById('cpf-cliente').value.trim(),
         dataNascimento: document.getElementById('nascimento-cliente').value,
         email: document.getElementById('email-cliente').value.trim(),
-        endereco: document.getElementById('endereco-cliente').value.trim(),
-        senha: document.getElementById('senha-cliente').value
+        endereco: document.getElementById('endereco-cliente').value.trim()
     };
 
     try {
