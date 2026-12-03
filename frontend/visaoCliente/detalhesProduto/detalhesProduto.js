@@ -1,3 +1,17 @@
+// EXIBE NOTIFICAÇÕES NA TELA
+function mostrarNotificacao(mensagem) {
+
+    const notificacao = document.getElementById('notificacao');
+
+    notificacao.textContent = mensagem;
+    notificacao.classList.add('mostrar');
+
+    setTimeout(() => {
+        notificacao.classList.remove('mostrar');
+    }, 3000);
+
+}
+
 // Identifica o ID do produto presente na URL
 const parametros = new URLSearchParams(window.location.search);
 const idProduto = parametros.get('id');
@@ -140,7 +154,7 @@ async function carregarDetalhesProduto() {
                     throw new Error(resultado.mensagem);
                 }
 
-                alert('Produto adicionado ao carrinho!');
+                mostrarNotificacao('Produto adicionado ao carrinho!');
 
             } catch (error) {
 

@@ -559,14 +559,6 @@ formularioCadastro.addEventListener('submit', async (evento) => {
 // DESATIVAR FUNCIONÁRIO
 async function desativarFuncionario(cpf) {
 
-    const confirmar = confirm(
-        'Tem certeza de que deseja desativar este funcionário?'
-    );
-
-    if (!confirmar) {
-        return;
-    }
-
     try {
 
         const resposta = await fetch(
@@ -599,14 +591,6 @@ async function desativarFuncionario(cpf) {
 
 // REATIVAR FUNCIONÁRIO
 async function reativarFuncionario(cpf) {
-
-    const confirmar = confirm(
-        'Tem certeza de que deseja reativar este funcionário?'
-    );
-
-    if (!confirmar) {
-        return;
-    }
 
     try {
 

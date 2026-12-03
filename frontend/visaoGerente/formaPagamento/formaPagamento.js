@@ -22,7 +22,6 @@ let formasPagamento = [];
 // IDENTIFICAR A FORMA QUE ESTÁ SENDO EDITADA
 let idFormaEdicao = null;
 
-
 // CARREGAR AS FORMAS DE PAGAMENTO
 async function carregarFormas() {
     try {
@@ -52,7 +51,6 @@ async function carregarFormas() {
         `;
     }
 }
-
 
 // EXIBIR AS FORMAS NA TABELA
 function mostrarFormas() {
@@ -134,7 +132,6 @@ function mostrarFormas() {
     `).join('');
 }
 
-
 // PROTEGER OS NOMES EXIBIDOS NA TABELA
 function escaparHTML(valor) {
     return String(valor).replace(/[&<>"']/g, caractere => ({
@@ -146,12 +143,10 @@ function escaparHTML(valor) {
     })[caractere]);
 }
 
-
 // PESQUISAR FORMAS DE PAGAMENTO
 campoPesquisa.addEventListener('input', () => {
     mostrarFormas();
 });
-
 
 // CADASTRAR UMA NOVA FORMA
 formulario.addEventListener('submit', async (evento) => {
@@ -194,7 +189,6 @@ formulario.addEventListener('submit', async (evento) => {
     }
 });
 
-
 // IDENTIFICAR OS CLIQUES NOS BOTÕES DA TABELA
 tabelaFormas.addEventListener('click', async (evento) => {
 
@@ -217,7 +211,6 @@ tabelaFormas.addEventListener('click', async (evento) => {
         await alterarSituacao(id, 'reativar');
     }
 });
-
 
 // MOSTRAR O FORMULÁRIO DE EDIÇÃO
 function iniciarEdicao(id) {
@@ -244,7 +237,6 @@ function iniciarEdicao(id) {
 
     campoNomeEdicao.focus();
 }
-
 
 // SALVAR A EDIÇÃO
 formularioEdicao.addEventListener('submit', async (evento) => {
@@ -304,7 +296,6 @@ formularioEdicao.addEventListener('submit', async (evento) => {
     }
 });
 
-
 // CANCELAR A EDIÇÃO
 function cancelarEdicao() {
 
@@ -317,17 +308,8 @@ function cancelarEdicao() {
 
 botaoCancelarEdicao.addEventListener('click', cancelarEdicao);
 
-
 // DESATIVAR OU REATIVAR UMA FORMA
 async function alterarSituacao(id, acao) {
-
-    const confirmacao = confirm(
-        acao === 'desativar'
-            ? 'Deseja realmente desativar esta forma de pagamento?'
-            : 'Deseja reativar esta forma de pagamento?'
-    );
-
-    if (!confirmacao) return;
 
     try {
         const resposta = await fetch(
@@ -352,7 +334,6 @@ async function alterarSituacao(id, acao) {
         alert(error.message);
     }
 }
-
 
 // CARREGAR A LISTA AO ABRIR A PÁGINA
 carregarFormas();

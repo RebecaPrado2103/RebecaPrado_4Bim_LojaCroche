@@ -1,7 +1,6 @@
 const { query } = require('../database');
 const bcrypt = require('bcrypt');
 
-
 // REALIZAR LOGIN
 exports.entrar = async (req, res) => {
     try {
@@ -149,8 +148,6 @@ exports.entrar = async (req, res) => {
     }
 };
 
-
-
 // ESCOLHER O TIPO DE ACESSO
 exports.selecionarAcesso = async (req, res) => {
 
@@ -222,9 +219,8 @@ exports.selecionarAcesso = async (req, res) => {
     }
 };
 
-
 // VERIFICAR SE EXISTE UMA SESSÃO ATIVA
-exports.verificarSessao = (req, res) => {
+exports.verificarSessao = async (req, res) => {
 
     if (!req.session.usuario) {
         return res.status(401).json({
@@ -234,15 +230,49 @@ exports.verificarSessao = (req, res) => {
         });
     }
 
-    return res.status(200).json({
-        sucesso: true,
-        autenticado: true,
-        usuario: {
-            nome: req.session.usuario.nome,
-            tipo: req.session.usuario.tipo,
-            ehCliente: req.session.usuario.ehCliente
+    try {
+        const usuario = req.session.usuario;
+        let permissoes = [];
+
+        // Se for funcionário e não for o gerente principal, buscar permissões atualizadas no banco
+        if (usuario.ehFuncionario && !usuario.ehGerente && usuario.cargoId) {
+            const resultadoPermissoes = await query(
+                `SELECT p.codigo_permissao
+                 FROM cargo_has_permissao cp
+                 JOIN permissao p
+                    ON p.id_permissao = cp.permissao_id_permissao
+                 JOIN cargo c
+                    ON c.id_cargo = cp.cargo_id_cargo
+                 WHERE cp.cargo_id_cargo = $1
+                   AND c.ativo_cargo = true`,
+                [Number(usuario.cargoId)]
+            );
+
+            permissoes = resultadoPermissoes.rows.map(
+                linha => linha.codigo_permissao
+            );
         }
-    });
+
+        return res.status(200).json({
+            sucesso: true,
+            autenticado: true,
+            usuario: {
+                nome: usuario.nome,
+                tipo: usuario.tipo,
+                ehCliente: usuario.ehCliente,
+                ehGerente: usuario.ehGerente,
+                permissoes
+            }
+        });
+
+    } catch (erro) {
+        console.error('Erro ao verificar sessão e permissões:', erro);
+
+        return res.status(500).json({
+            sucesso: false,
+            mensagem: 'Erro ao carregar os dados da sessão.'
+        });
+    }
 };
 
  // VERIFICAR DADOS PARA ATIVAÇÃO DA CONTA

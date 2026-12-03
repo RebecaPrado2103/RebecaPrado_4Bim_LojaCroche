@@ -1,3 +1,17 @@
+// EXIBE NOTIFICAÇÕES NA TELA
+function mostrarNotificacao(mensagem) {
+
+    const notificacao = document.getElementById('notificacao');
+
+    notificacao.textContent = mensagem;
+    notificacao.classList.add('mostrar');
+
+    setTimeout(() => {
+        notificacao.classList.remove('mostrar');
+    }, 3000);
+
+}
+
 // ELEMENTOS DA PÁGINA
 const mensagemPedidos = document.getElementById('mensagem-pedidos');
 const pedidosContainer = document.getElementById('pedidos-container');
@@ -192,10 +206,11 @@ async function carregarMeusPedidos() {
                             );
                         }
 
-                        alert('Pedido cancelado com sucesso!');
+                        mostrarNotificacao('Pedido cancelado com sucesso!');
 
-                        // Atualiza a página para mostrar o novo status
-                        window.location.reload();
+                        setTimeout(() => {
+                            window.location.reload();
+                        }, 3000);
 
                     } catch (erro) {
                         console.error('Erro ao cancelar pedido:', erro);

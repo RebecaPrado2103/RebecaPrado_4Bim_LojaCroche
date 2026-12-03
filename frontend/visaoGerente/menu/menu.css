@@ -39,6 +39,10 @@ body {
     flex-direction: column;
 }
 
+.card[hidden] {
+    display: none !important;
+}
+
 /* =========================================================
    CABEÇALHO ADMINISTRATIVO
    ========================================================= */

@@ -259,11 +259,6 @@ async function salvarCargo(event) {
 
 // DESATIVAR CARGO
 async function desativarCargo(cargo) {
-    const confirmar = confirm(
-        `Deseja realmente desativar o cargo "${cargo.nome_cargo}"?`
-    );
-
-    if (!confirmar) return;
 
     try {
         const dados = await requisicao(
@@ -281,11 +276,6 @@ async function desativarCargo(cargo) {
 
 // REATIVAR CARGO
 async function reativarCargo(cargo) {
-    const confirmar = confirm(
-        `Deseja reativar o cargo "${cargo.nome_cargo}"?`
-    );
-
-    if (!confirmar) return;
 
     try {
         const dados = await requisicao(

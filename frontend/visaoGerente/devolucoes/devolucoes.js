@@ -1,3 +1,17 @@
+// EXIBE NOTIFICAÇÕES NA TELA
+function mostrarNotificacao(mensagem) {
+
+    const notificacao = document.getElementById('notificacao');
+
+    notificacao.textContent = mensagem;
+    notificacao.classList.add('mostrar');
+
+    setTimeout(() => {
+        notificacao.classList.remove('mostrar');
+    }, 3000);
+
+}
+
 // ELEMENTOS DA PÁGINA
 const listaPedidos = document.getElementById('lista-pedidos');
 const secaoDevolucao = document.getElementById('secao-devolucao');
@@ -201,6 +215,7 @@ listaPedidos.addEventListener('click', function (event) {
 
     carregarItensPedido(pedidoId);
 });
+
 // REGISTRAR DEVOLUÇÃO
 async function registrarDevolucao() {
     const motivo = document.getElementById('motivo-devolucao').value.trim();
@@ -281,7 +296,7 @@ async function registrarDevolucao() {
             );
         }
 
-        alert('Devolução registrada com sucesso!');
+        mostrarNotificacao('Devolução registrada com sucesso!');
 
         secaoDevolucao.hidden = true;
         document.getElementById('motivo-devolucao').value = '';

@@ -331,20 +331,11 @@ function alterar() {
     mostrarAviso('Altere os dados desejados e clique em Salvar.');
 }
 
-
 // DESATIVAR UM PRODUTO
 async function desativar() {
 
     if (!produto) {
         mostrarAviso('Primeiro procure um produto para desativar.');
-        return;
-    }
-
-    const confirmar = confirm(
-        `Deseja realmente desativar o produto "${produto.nome_produto}"?`
-    );
-
-    if (!confirmar) {
         return;
     }
 

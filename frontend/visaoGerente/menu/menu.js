@@ -1,7 +1,37 @@
-
 // ELEMENTOS DO MENU
 const nomeGerente = document.getElementById('nome-gerente');
 const botaoSair = document.getElementById('botao-sair');
+const cardsMenu = document.querySelectorAll('.menu-cards .card');
+
+
+// FILTRAR CARDS CONFORME AS PERMISSÕES DO CARGO
+function filtrarCardsPorPermissao(usuario) {
+    // O gerente tem acesso total a todos os cards
+    if (usuario.ehGerente) {
+        return;
+    }
+
+    const permissoes = Array.isArray(usuario.permissoes)
+        ? usuario.permissoes
+        : [];
+
+    cardsMenu.forEach(card => {
+        const categoria = card.dataset.categoria;
+
+        if (!categoria) {
+            return;
+        }
+
+        const possuiAcesso = permissoes.some(codigo =>
+            codigo.startsWith(`${categoria}_`)
+        );
+
+        if (!possuiAcesso) {
+            card.hidden = true;
+            card.style.display = 'none';
+        }
+    });
+}
 
 
 // VERIFICAR SESSÃO
@@ -23,6 +53,7 @@ async function verificarSessao() {
         }
 
         nomeGerente.textContent = dados.usuario.nome;
+        filtrarCardsPorPermissao(dados.usuario);
 
     } catch (erro) {
         console.error('Erro ao verificar sessão:', erro);

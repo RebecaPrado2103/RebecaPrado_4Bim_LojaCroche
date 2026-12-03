@@ -349,3 +349,26 @@
         padding: 18px 16px;
     }
 }
+
+/* NOTIFICAÇÕES */
+.notificacao {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: var(--rosa-claro);
+    color: rgb(41, 69, 46);
+    padding: 15px 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 0.3s ease;
+    z-index: 9999;
+}
+
+.notificacao.mostrar {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
